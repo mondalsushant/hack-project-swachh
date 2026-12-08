@@ -42,3 +42,12 @@ and AGENTS.md.
 
 Fix: The map kept seed markers after a reload with saved data. It now draws from the current data
 once Leaflet is ready.
+
+## Prompt 5: Release the fixes and extend the speaker notes
+
+Prompt: Merge the fixes, then add to the speaker notes why the app is simple, that it suits older
+devices, and that it needs no backend or API.
+
+Result: Released the map fix to main and added those points to the speaker notes.
+
+Fix: none
