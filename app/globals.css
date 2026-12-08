@@ -481,7 +481,7 @@ textarea {
   gap: 8px;
 }
 .toggle-group {
-  margin-bottom: 16px;
+  margin: 16px 0;
 }
 .button-link {
   align-items: center;

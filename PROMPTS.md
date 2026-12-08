@@ -80,3 +80,11 @@ Result: Added line charts for five wards, labeled as an invented projection and 
 results.
 
 Fix: none
+
+## Prompt 9: Space the notes away from the toggle buttons
+
+Prompt: the projected improvement note is too close to the tabs
+
+Result: Added 16px above and below every group of toggle buttons.
+
+Fix: The note sat against the ward buttons because the group had no top margin.
