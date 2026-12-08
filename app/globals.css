@@ -179,13 +179,23 @@ textarea {
   padding: 24px;
 }
 
-/* Styles the plain-text header with a 1px bottom line. */
+/* Styles the header with a light maroon gradient and a 1px bottom line. */
 .site-header {
+  background-color: #f6e9ec;
+  background-image: linear-gradient(to right, #f6e9ec, #d9b8c0);
+  color: #6d1a2b;
   border-bottom: 1px solid #d9b8c0;
 }
 .site-header .container {
-  padding-bottom: 16px;
-  padding-top: 16px;
+  padding-bottom: 8px;
+  padding-top: 8px;
+}
+.header-row {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: space-between;
 }
 .app-name {
   background-color: inherit;
@@ -195,24 +205,26 @@ textarea {
   margin: 0;
 }
 
-/* Aligns the language toggle and the simulated data label. */
+/* Places the simulated data label above the page content. */
 .top-bar {
   align-items: center;
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
-  justify-content: space-between;
+  justify-content: flex-end;
   margin-bottom: 24px;
 }
 .top-bar .mono {
   margin: 0;
 }
 .language-toggle {
-  display: inline-flex;
-  gap: 8px;
+  border: 1px solid #6d1a2b;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 224px;
 }
-.intro-text {
-  margin: 0 0 32px;
+.language-toggle button {
+  border-width: 0;
 }
 
 /* Separates major page sections and aligns section header actions. */
@@ -434,4 +446,127 @@ textarea {
   background-color: #6d1a2b;
   border: 1px solid #4a0f1c;
   color: #fff;
+}
+
+/* Lays out the landing section, its photos, and its link buttons. */
+.hero,
+.feature-grid,
+.chart-grid {
+  display: grid;
+  gap: 32px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+.hero {
+  align-items: center;
+}
+.feature-grid {
+  margin-top: 32px;
+}
+.landing img {
+  border: 1px solid #6d1a2b;
+  display: block;
+  height: auto;
+  width: 100%;
+}
+.feature h2 {
+  margin: 16px 0 8px;
+}
+.feature p {
+  margin: 0;
+}
+.hero-actions,
+.toggle-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.toggle-group {
+  margin-bottom: 16px;
+}
+.button-link {
+  align-items: center;
+  border: 1px solid #6d1a2b;
+  display: inline-flex;
+  font-weight: 500;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  text-decoration: none;
+}
+a.button-link {
+  background-color: #6d1a2b;
+  color: #fff;
+}
+a.button-link.secondary {
+  background-color: #fff;
+  color: #6d1a2b;
+}
+
+/* Styles the headline count tiles. */
+.stat-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(144px, 1fr));
+  margin: 16px 0 32px;
+}
+.stat-tile {
+  border: 1px solid #d9b8c0;
+  padding: 16px;
+}
+.stat-tile dd {
+  font-size: 40px;
+  margin: 0;
+}
+
+/* Styles the bar charts and their selectable rows. */
+.bar-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.bar-row {
+  align-items: center;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 32px;
+  min-height: 44px;
+  text-align: left;
+}
+button.bar-row {
+  padding: 4px 12px;
+  width: 100%;
+}
+div.bar-row {
+  border: 1px solid #d9b8c0;
+  padding: 4px 12px;
+}
+
+/* Styles the header link and the footer columns. */
+.app-name a {
+  text-decoration: none;
+}
+.site-footer {
+  border-top: 1px solid #d9b8c0;
+  margin-top: 48px;
+}
+.footer-grid {
+  display: grid;
+  gap: 32px;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+.site-footer h2 {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+.site-footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.site-footer li a {
+  display: inline-block;
+  padding: 8px 0;
 }

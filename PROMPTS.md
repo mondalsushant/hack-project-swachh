@@ -51,3 +51,22 @@ devices, and that it needs no backend or API.
 Result: Released the map fix to main and added those points to the speaker notes.
 
 Fix: none
+
+## Prompt 6: Add charts, a landing section, photos, and a footer
+
+Prompt: add some graphs, landing section just after the header, use some photos from unsplash.com,
+and make it more interactive, with a proper footer and dummy pages
+
+Result: Added a landing section with three maroon-tinted Unsplash photos, live counts, bar charts
+that filter the complaints table, a footer, and four static pages.
+
+Fix: none
+
+## Prompt 7: Restyle the header
+
+Prompt: add a light maroon gradient to the header, and move the translate buttons to the header as
+one long horizontal box with two buttons
+
+Result: Added the header gradient and moved a joined English and Hindi toggle into the header.
+
+Fix: none

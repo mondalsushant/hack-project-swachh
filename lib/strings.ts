@@ -1,8 +1,40 @@
-import type {Category, Language, Status} from '../types';
+import type {Category, Language, PageKey, Status} from '../types';
 
 // Defines all translatable interface strings for one language.
 export interface Strings {
   readonly appTitle: string;
+  readonly allFilter: string;
+  readonly backHome: string;
+  readonly binsPhotoAlt: string;
+  readonly broomPhotoAlt: string;
+  readonly categoryChartHeading: string;
+  readonly clearButton: string;
+  readonly featureReportHeading: string;
+  readonly featureReportText: string;
+  readonly featureRouteHeading: string;
+  readonly featureRouteText: string;
+  readonly footerAbout: string;
+  readonly footerCompany: string;
+  readonly footerLegal: string;
+  readonly footerProduct: string;
+  readonly historyChartHeading: string;
+  readonly historyReported: string;
+  readonly noMatchText: string;
+  readonly photoNote: string;
+  readonly statCollected: string;
+  readonly statOpen: string;
+  readonly statRate: string;
+  readonly statsHeading: string;
+  readonly statsHint: string;
+  readonly statWards: string;
+  readonly truckPhotoAlt: string;
+  readonly viewRouteButton: string;
+  readonly wardChartHeading: string;
+  readonly pages: Record<
+    PageKey,
+    {readonly heading: string; readonly paragraphs: readonly string[]}
+  >;
+  readonly showingCount: (shown: number, total: number) => string;
   readonly categories: Record<Category, string>;
   readonly categoryError: string;
   readonly categoryLabel: string;
@@ -56,6 +88,66 @@ export interface Strings {
 // Stores English interface strings.
 const EN_STRINGS: Strings = {
   appTitle: 'Project Swachh',
+  allFilter: 'All',
+  backHome: 'Back to the home page',
+  binsPhotoAlt: 'Four wheeled waste bins in a row against a wall',
+  broomPhotoAlt: 'Close view of the bristles of a street broom',
+  categoryChartHeading: 'Complaints by category',
+  clearButton: 'Clear filters',
+  featureReportHeading: 'Report a spot in seconds',
+  featureReportText: 'Pick a ward and a category. The complaint appears at once.',
+  featureRouteHeading: 'See the pickup order',
+  featureRouteText: 'The route visits the five wards with the most open complaints.',
+  footerAbout: 'A demo project. It is not a registered company or a government service.',
+  footerCompany: 'Company',
+  footerLegal: 'Legal',
+  footerProduct: 'Product',
+  historyChartHeading: 'Weekly history',
+  historyReported: 'Reported',
+  noMatchText: 'No complaints match these filters.',
+  photoNote: 'Photos from Unsplash are illustrations. They do not show Jabalpur.',
+  statCollected: 'Collected',
+  statOpen: 'Open now',
+  statRate: 'Collection rate',
+  statsHeading: 'Waste at a glance',
+  statsHint: 'Select a ward or category bar to filter the complaints.',
+  statWards: 'Wards with open spots',
+  truckPhotoAlt: 'A garbage truck lifting a wheeled bin',
+  viewRouteButton: 'View the route',
+  wardChartHeading: 'Open complaints by ward',
+  pages: {
+    about: {
+      heading: 'About',
+      paragraphs: [
+        'Project Swachh is a demo for reporting waste spots in Jabalpur and planning a ' +
+          'pickup route.',
+        'All wards, complaints, and statistics are invented. Photos come from Unsplash.',
+      ],
+    },
+    contact: {
+      heading: 'Contact',
+      paragraphs: [
+        'This demo has no contact channel and sends nothing to any authority.',
+        'To report real waste, contact your local sanitation office.',
+      ],
+    },
+    privacy: {
+      heading: 'Privacy',
+      paragraphs: [
+        'Complaints and your language choice stay in this browser.',
+        'There are no accounts or analytics. Map images load from OpenStreetMap, which ' +
+          'receives your network address.',
+      ],
+    },
+    terms: {
+      heading: 'Terms',
+      paragraphs: [
+        'This is a demo with no warranty. Do not rely on it for real waste collection.',
+        'Do not enter names, phone numbers, or addresses.',
+      ],
+    },
+  },
+  showingCount: (shown: number, total: number): string => `Showing ${shown} of ${total}`,
   categories: {
     'market-waste': 'Market waste',
     'missed-pickup': 'Missed pickup',
@@ -117,6 +209,65 @@ const EN_STRINGS: Strings = {
 // Stores Hindi interface strings.
 const HI_STRINGS: Strings = {
   appTitle: 'Project Swachh',
+  allFilter: 'सभी',
+  backHome: 'मुख्य पेज पर लौटें',
+  binsPhotoAlt: 'दीवार के सामने कतार में रखे चार पहियों वाले कूड़ेदान',
+  broomPhotoAlt: 'सड़क की झाड़ू के रेशों का नज़दीकी दृश्य',
+  categoryChartHeading: 'श्रेणी के अनुसार शिकायतें',
+  clearButton: 'फ़िल्टर हटाएं',
+  featureReportHeading: 'कुछ ही पलों में जगह दर्ज करें',
+  featureReportText: 'वार्ड और श्रेणी चुनें। शिकायत तुरंत दिखती है।',
+  featureRouteHeading: 'कचरा उठाने का क्रम देखें',
+  featureRouteText: 'मार्ग सबसे अधिक खुली शिकायतों वाले पांच वार्डों तक जाता है।',
+  footerAbout: 'यह एक डेमो परियोजना है। यह कोई पंजीकृत कंपनी या सरकारी सेवा नहीं है।',
+  footerCompany: 'कंपनी',
+  footerLegal: 'कानूनी',
+  footerProduct: 'उत्पाद',
+  historyChartHeading: 'साप्ताहिक इतिहास',
+  historyReported: 'दर्ज',
+  noMatchText: 'इन फ़िल्टर से कोई शिकायत मेल नहीं खाती।',
+  photoNote: 'तस्वीरें केवल उदाहरण हैं। ये जबलपुर की नहीं हैं।',
+  statCollected: 'एकत्रित',
+  statOpen: 'अभी खुली',
+  statRate: 'संग्रहण दर',
+  statsHeading: 'कचरे की स्थिति एक नज़र में',
+  statsHint: 'शिकायतें छांटने के लिए वार्ड या श्रेणी की पट्टी चुनें।',
+  statWards: 'खुली शिकायतों वाले वार्ड',
+  truckPhotoAlt: 'पहियों वाले कूड़ेदान को उठाता कचरा ट्रक',
+  viewRouteButton: 'मार्ग देखें',
+  wardChartHeading: 'वार्ड के अनुसार खुली शिकायतें',
+  pages: {
+    about: {
+      heading: 'परिचय',
+      paragraphs: [
+        'यह जबलपुर में कचरे की जगह दर्ज करने और उठाने का मार्ग बनाने का एक डेमो है।',
+        'सभी वार्ड, शिकायतें और आंकड़े काल्पनिक हैं।',
+      ],
+    },
+    contact: {
+      heading: 'संपर्क',
+      paragraphs: [
+        'इस डेमो में संपर्क का कोई माध्यम नहीं है और किसी अधिकारी को कुछ नहीं भेजा जाता।',
+        'असली कचरे की शिकायत के लिए अपने स्थानीय सफाई कार्यालय से संपर्क करें।',
+      ],
+    },
+    privacy: {
+      heading: 'गोपनीयता',
+      paragraphs: [
+        'शिकायतें और भाषा का चुनाव इसी ब्राउज़र में रहते हैं।',
+        'कोई खाता या विश्लेषण नहीं है। मानचित्र के चित्र OpenStreetMap से आते हैं, जिसे ' +
+          'आपका नेटवर्क पता मिलता है।',
+      ],
+    },
+    terms: {
+      heading: 'शर्तें',
+      paragraphs: [
+        'यह बिना किसी वारंटी का डेमो है। असली कचरा संग्रहण के लिए इस पर निर्भर न रहें।',
+        'नाम, फोन नंबर या घर का पता न लिखें।',
+      ],
+    },
+  },
+  showingCount: (shown: number, total: number): string => `${total} में से ${shown} दिख रही हैं`,
   categories: {
     'market-waste': 'बाजार कचरा',
     'missed-pickup': 'छूटी हुई गाड़ी',

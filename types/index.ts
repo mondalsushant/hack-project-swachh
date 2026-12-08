@@ -46,3 +46,20 @@ export interface RoutePlan {
   readonly stops: readonly RouteStop[];
   readonly unplannedKm: number;
 }
+
+// Identifies one of the information pages.
+export type PageKey = 'about' | 'contact' | 'privacy' | 'terms';
+
+// Holds the active complaint table filters, where null means no filter.
+export interface ComplaintFilters {
+  readonly category: Category | null;
+  readonly status: Status | null;
+  readonly wardId: number | null;
+}
+
+// Represents one week of invented history for the charts.
+export interface WeeklyStat {
+  readonly collected: number;
+  readonly reported: number;
+  readonly weekStart: string;
+}

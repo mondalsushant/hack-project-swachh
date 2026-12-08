@@ -11,6 +11,8 @@ status, and view a nearest-neighbor truck route.
 - View 12 simulated Jabalpur wards, a depot, and the planned 5-stop route on a Leaflet map.
 - Compare the straight-line planned route distance against ward-number order.
 - Switch the interface, ward names, and dates between English and Hindi.
+- Read live counts and bar charts, and filter complaints from them.
+- Browse a landing section, a footer, and About, Contact, Privacy, and Terms pages.
 
 ## Run locally
 

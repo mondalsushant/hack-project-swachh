@@ -68,6 +68,21 @@ Seed data in `lib/data.ts`:
 - Ward positions, counts, and complaints are invented for the demo. They are not municipal records,
   and the app never says they are.
 
+### 1.5 Landing section, charts, footer, and pages
+
+Added at my request. These rules replace any conflicting rule in this file.
+
+- A landing section follows the header and language toggle: the h1, two link buttons, and photos.
+- Three photos from Unsplash live in `public/photos`, tinted maroon at download, with no faces or
+  brand logos. The page says they do not show Jabalpur.
+- A "Waste at a glance" section shows live counts and hand-built bar charts, with no chart library.
+  Ward and category bars filter the complaints table. Weekly history is invented and labeled.
+- The table has All, Open, and Collected toggle buttons and a "Clear filters" button.
+- A footer links to four static pages: About, Contact, Privacy, and Terms. It states that this is
+  not a registered company or a government service. `next.config.ts` sets `trailingSlash: true`.
+- The header has a light maroon gradient from #f6e9ec to #d9b8c0. This is the only gradient.
+- The English and Hindi toggle sits in the header as one box split into two buttons.
+
 ### 1.2 Required files
 
 The final GitHub repository contains exactly these, and nothing the list does not name:

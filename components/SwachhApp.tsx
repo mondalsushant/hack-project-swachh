@@ -1,15 +1,21 @@
 'use client';
-import React, {useEffect, useId, useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {DEPOT, SEED_COMPLAINTS, WARDS} from '../lib/data';
 import {planRoute} from '../lib/route';
-import {loadComplaints, loadLanguage, saveComplaints, saveLanguage} from '../lib/storage';
+import {loadComplaints, saveComplaints} from '../lib/storage';
 import {getStrings, type Strings} from '../lib/strings';
-import type {Category, Complaint, Language, RoutePlan} from '../types';
+import {useLanguage} from '../lib/useLanguage';
+import type {Category, Complaint, ComplaintFilters, RoutePlan, Status} from '../types';
 import {ComplaintForm} from './ComplaintForm';
 import {ComplaintTable} from './ComplaintTable';
 import {HotspotMap} from './HotspotMap';
-import {LanguageToggle} from './LanguageToggle';
+import {LandingSection} from './LandingSection';
 import {RoutePlanner} from './RoutePlanner';
+import {SiteShell} from './SiteShell';
+import {StatsSection} from './StatsSection';
+
+// Shows every complaint.
+const NO_FILTERS: ComplaintFilters = {category: null, status: null, wardId: null};
 
 // Generates a unique 4-digit complaint id prefixed with SW-.
 function createComplaintId(existing: readonly Complaint[]): string {
@@ -37,21 +43,13 @@ function getTodayIsoDate(): string {
 
 // Coordinates application state, localStorage persistence, and all page sections.
 export function SwachhApp(): React.ReactElement {
-  const [language, setLanguage] = useState<Language>('en');
+  const [language, changeLanguage] = useLanguage();
   const [complaints, setComplaints] = useState<readonly Complaint[]>(SEED_COMPLAINTS);
+  const [filters, setFilters] = useState<ComplaintFilters>(NO_FILTERS);
   const [resetCount, setResetCount] = useState<number>(0);
-  const reportHeadingId: string = useId();
-  const mapHeadingId: string = useId();
-  const complaintsHeadingId: string = useId();
 
-  // Hydrates saved language and complaints from localStorage after mount.
+  // Hydrates saved complaints from localStorage after mount.
   useEffect((): void => {
-    const savedLanguage: Language | null = loadLanguage();
-
-    if (savedLanguage !== null) {
-      setLanguage(savedLanguage);
-    }
-
     const savedComplaints: Complaint[] | null = loadComplaints();
 
     if (savedComplaints !== null) {
@@ -61,12 +59,14 @@ export function SwachhApp(): React.ReactElement {
 
   const strings: Strings = getStrings(language);
   const routePlan: RoutePlan = planRoute(DEPOT, WARDS, complaints);
-
-  // Updates the active language and persists it to localStorage.
-  function handleLanguageChange(nextLanguage: Language): void {
-    setLanguage(nextLanguage);
-    saveLanguage(nextLanguage);
-  }
+  const shownComplaints: readonly Complaint[] = complaints.filter(
+    (item: Complaint): boolean =>
+      (filters.category === null || item.category === filters.category) &&
+      (filters.status === null || item.status === filters.status) &&
+      (filters.wardId === null || item.wardId === filters.wardId),
+  );
+  const isFiltered: boolean = shownComplaints.length !== complaints.length;
+  const statusChoices: readonly (Status | null)[] = [null, 'open', 'collected'];
 
   // Adds a new open complaint to the top of the list and returns its generated id.
   function handleAddComplaint(wardId: number, category: Category, note: string): string {
@@ -82,6 +82,7 @@ export function SwachhApp(): React.ReactElement {
     const nextComplaints: readonly Complaint[] = [created, ...complaints];
     setComplaints(nextComplaints);
     saveComplaints(nextComplaints);
+    setFilters(NO_FILTERS);
 
     return newId;
   }
@@ -108,66 +109,97 @@ export function SwachhApp(): React.ReactElement {
   function handleResetDemo(): void {
     setComplaints(SEED_COMPLAINTS);
     saveComplaints(SEED_COMPLAINTS);
+    setFilters(NO_FILTERS);
     setResetCount((count: number): number => count + 1);
   }
 
   return (
-    <div lang={language === 'hi' ? 'hi' : undefined}>
-      <header className="site-header">
-        <div className="container">
-          <p className="app-name">{strings.appTitle}</p>
-        </div>
-      </header>
-      <main className="container">
-        <div className="top-bar">
-          <LanguageToggle language={language} onChange={handleLanguageChange} strings={strings} />
+    <SiteShell language={language} onLanguageChange={changeLanguage} strings={strings}>
+      <LandingSection strings={strings} />
+      <section id="report" className="page-section" aria-labelledby="report-heading">
+        <h2 id="report-heading">{strings.reportHeading}</h2>
+        <ComplaintForm
+          key={resetCount}
+          language={language}
+          onAddComplaint={handleAddComplaint}
+          strings={strings}
+          wards={WARDS}
+        />
+      </section>
+      <section id="map" className="page-section" aria-labelledby="map-heading">
+        <div className="section-header">
+          <h2 id="map-heading">{strings.mapHeading}</h2>
           <p className="mono">{strings.simulatedData}</p>
         </div>
-        <h1>{strings.pageTitle}</h1>
-        <p className="intro-text">{strings.introText}</p>
-        <section className="page-section" aria-labelledby={reportHeadingId}>
-          <h2 id={reportHeadingId}>{strings.reportHeading}</h2>
-          <ComplaintForm
-            key={resetCount}
-            language={language}
-            onAddComplaint={handleAddComplaint}
-            strings={strings}
-            wards={WARDS}
-          />
-        </section>
-        <section className="page-section" aria-labelledby={mapHeadingId}>
-          <div className="section-header">
-            <h2 id={mapHeadingId}>{strings.mapHeading}</h2>
-            <p className="mono">{strings.simulatedData}</p>
-          </div>
-          <div className="map-route-grid">
-            <HotspotMap
-              complaints={complaints}
-              depot={DEPOT}
-              routePlan={routePlan}
-              strings={strings}
-              wards={WARDS}
-            />
-            <RoutePlanner language={language} routePlan={routePlan} strings={strings} />
-          </div>
-        </section>
-        <section className="page-section" aria-labelledby={complaintsHeadingId}>
-          <div className="section-header">
-            <h2 id={complaintsHeadingId}>{strings.complaintsHeading}</h2>
-            <button type="button" className="secondary" onClick={handleResetDemo}>
-              {strings.resetButton}
-            </button>
-          </div>
-          <p className="helper">{strings.demoControlNote}</p>
-          <ComplaintTable
+        <div className="map-route-grid">
+          <HotspotMap
             complaints={complaints}
-            language={language}
-            onMarkCollected={handleMarkCollected}
+            depot={DEPOT}
+            routePlan={routePlan}
             strings={strings}
             wards={WARDS}
           />
-        </section>
-      </main>
-    </div>
+          <RoutePlanner language={language} routePlan={routePlan} strings={strings} />
+        </div>
+      </section>
+      <section id="stats" className="page-section" aria-labelledby="stats-heading">
+        <div className="section-header">
+          <h2 id="stats-heading">{strings.statsHeading}</h2>
+          <p className="mono">{strings.simulatedData}</p>
+        </div>
+        <StatsSection
+          complaints={complaints}
+          filters={filters}
+          language={language}
+          onFilter={setFilters}
+          strings={strings}
+          wards={WARDS}
+        />
+      </section>
+      <section id="complaints" className="page-section" aria-labelledby="complaints-heading">
+        <div className="section-header">
+          <h2 id="complaints-heading">{strings.complaintsHeading}</h2>
+          <button type="button" className="secondary" onClick={handleResetDemo}>
+            {strings.resetButton}
+          </button>
+        </div>
+        <p className="helper">{strings.demoControlNote}</p>
+        <div className="toggle-group">
+          {statusChoices.map((status: Status | null): React.ReactElement => (
+            <button
+              key={status ?? 'all'}
+              type="button"
+              className={filters.status === status ? undefined : 'secondary'}
+              aria-pressed={filters.status === status}
+              onClick={(): void => {
+                setFilters({...filters, status});
+              }}
+            >
+              {status === null ? strings.allFilter : strings.statuses[status]}
+            </button>
+          ))}
+          {isFiltered ? (
+            <button
+              type="button"
+              className="secondary"
+              onClick={(): void => {
+                setFilters(NO_FILTERS);
+              }}
+            >
+              {strings.clearButton}
+            </button>
+          ) : null}
+        </div>
+        <p className="helper">{strings.showingCount(shownComplaints.length, complaints.length)}</p>
+        {shownComplaints.length === 0 ? <p>{strings.noMatchText}</p> : null}
+        <ComplaintTable
+          complaints={shownComplaints}
+          language={language}
+          onMarkCollected={handleMarkCollected}
+          strings={strings}
+          wards={WARDS}
+        />
+      </section>
+    </SiteShell>
   );
 }

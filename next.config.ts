@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
     optimizePackageImports: ['@carbon/icons-react'],
   },
   output: 'export',
+  trailingSlash: true,
 };
 
 export default nextConfig;

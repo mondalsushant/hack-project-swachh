@@ -1,4 +1,4 @@
-import type {Complaint, Coordinates, Ward} from '../types';
+import type {Complaint, Coordinates, Ward, WeeklyStat} from '../types';
 
 // Stores the simulated truck depot coordinates in central Jabalpur.
 export const DEPOT: Coordinates = {
@@ -232,4 +232,14 @@ export const SEED_COMPLAINTS: readonly Complaint[] = [
     status: 'collected',
     wardId: 12,
   },
+];
+
+// Stores six weeks of invented history from before the seed complaints.
+export const WEEKLY_STATS: readonly WeeklyStat[] = [
+  {collected: 6, reported: 9, weekStart: '2026-10-05'},
+  {collected: 9, reported: 12, weekStart: '2026-10-12'},
+  {collected: 8, reported: 8, weekStart: '2026-10-19'},
+  {collected: 10, reported: 14, weekStart: '2026-10-26'},
+  {collected: 12, reported: 11, weekStart: '2026-11-02'},
+  {collected: 9, reported: 10, weekStart: '2026-11-09'},
 ];
