@@ -32,3 +32,13 @@ Result: Updated AGENTS.md for the full-width layout and the Notes column, then r
 to main.
 
 Fix: none
+
+## Prompt 4: Check for bugs before the pitch
+
+Prompt: check for bugs before i pitch
+
+Result: Walked the demo path in a headless browser, then corrected demo step 3 in the speaker notes
+and AGENTS.md.
+
+Fix: The map kept seed markers after a reload with saved data. It now draws from the current data
+once Leaflet is ready.
