@@ -11,3 +11,14 @@ the maroon square design system.
 
 Fix: Removed a redundant group role on the language toggle container so HTML and static attribute
 checks pass, and reset the form state key when clicking Reset demo.
+
+## Prompt 2: Center markers, show notes, widen the page
+
+Prompt: Center the numbers in the map boxes, add a Notes column to the complaints table, and expand
+the content to the full desktop width.
+
+Result: Added a Notes column with Hindi versions of the seed notes and removed the 960px width
+limit.
+
+Fix: Leaflet's block display on marker icons overrode the flex centering. A more specific selector
+restores it.
