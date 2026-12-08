@@ -5,8 +5,8 @@ Solution: I built Project Swachh, an app that collects waste spot reports and pl
 Let me show you.
 
 Demo: 1. Look at the simulated data label, the map, and the planned route. 2. Select Napier Town,
-pick Overflowing bin, and click Submit report to see the route update. 3. Click Mark collected on a
-Badanpur, Shakti Nagar row to recompute the route. 4. Tab past Ward without picking one to show the
+pick Overflowing bin, and click Submit report to see the route update. 3. Click Mark collected on
+the new Napier Town row to change the route back. 4. Tab past Ward without picking one to show the
 error state. 5. Toggle Hindi and English, then click Reset demo.
 
 How I built it: I gave Antigravity the specification to build the static Next.js app. Reset demo
