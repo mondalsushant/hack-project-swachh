@@ -217,7 +217,7 @@ The 2-minute demo path, which the speaker notes in section 9.1 must follow:
 
 1. Open the page and point at the map, the route, and the "Simulated data" line.
 2. Submit a report for a ward that has none, and watch the table, marker, and route update.
-3. Click "Mark collected" on a Badanpur, Shakti Nagar row, and watch the route and lengths change.
+3. Click "Mark collected" on the row from step 2, and watch the route and lengths change back.
 4. Try to submit with no ward chosen, to show the error state.
 5. Switch to Hindi, then back to English.
 6. Click "Reset demo".
