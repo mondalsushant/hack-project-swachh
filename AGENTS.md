@@ -34,8 +34,9 @@ planned for the busiest spots. All data is simulated and everything runs in the 
    text says not to enter names, phone numbers, or addresses. Saving adds a complaint with the ID
    `SW-` plus 4 digits, the status Open, and the current date, stored in localStorage. The form
    says "Complaints stay in this browser. Nothing is sent to any authority."
-2. Track complaints: a table with ID, ward, category, date, and status (Open or Collected). Each
-   open row has a "Mark collected" button. A line above the table says this is a demo control that
+2. Track complaints: a table with ID, ward, category, notes, date, and status (Open or Collected).
+   Seed notes follow the language toggle, with the Hindi text in `lib/strings.ts`. A note typed in
+   the form shows as written. Each open row has a "Mark collected" button. A line above the table says this is a demo control that
    stands in for sanitation staff.
    A "Reset demo" button next to it restores the seed data.
 3. Hotspot map: a Leaflet map of Jabalpur on OpenStreetMap tiles, with 12 invented ward points
@@ -140,8 +141,8 @@ Deploy:
 Build toward this picture and check the live site against it. The numbers are examples. The
 layout, the states, and the behavior are the target.
 
-It is one page in one column, 960px wide at most, left aligned, on a white background with maroon
-text. There is no login, no navigation, no footer, no modal, no toast, no spinner, and no
+It is one page in one column that spans the full window width, left aligned, on a white background
+with maroon text. There is no login, no navigation, no footer, no modal, no toast, no spinner, and no
 animation. From top to bottom:
 
 ```text
@@ -169,7 +170,7 @@ animation. From top to bottom:
 | [Add] [Subtract]                                             |
 |                                                              |
 | Complaints                                  [Reset demo]     |
-| ID | Ward | Category | Date | Status | Action                |
+| ID | Ward | Category | Notes | Date | Status | Action        |
 +--------------------------------------------------------------+
 ```
 
@@ -444,7 +445,7 @@ Rules:
 
 ### 5.5 Layout
 
-- Content is left aligned in a column with a max width of 960px and 24px page padding.
+- Content is left aligned in a column that spans the full window width, with 24px page padding.
 - Spacing scale is 8, 16, 24, 32, 48, 64 px only.
 - Separate sections with space or a 1px --maroon-line rule, not with extra boxes.
 - Must work at 360px and at 1440px wide.

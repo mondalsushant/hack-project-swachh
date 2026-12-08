@@ -113,7 +113,7 @@ export function HotspotMap({
 
   // Initializes the Leaflet map once on mount and removes it on unmount.
   useEffect((): (() => void) => {
-    let isCancelled: boolean = false;
+    let isCanceled: boolean = false;
 
     async function initMap(): Promise<void> {
       if (containerRef.current === null) {
@@ -122,7 +122,7 @@ export function HotspotMap({
 
       const leaflet: typeof import('leaflet') = await import('leaflet');
 
-      if (isCancelled || containerRef.current === null) {
+      if (isCanceled || containerRef.current === null) {
         return;
       }
 
@@ -155,7 +155,7 @@ export function HotspotMap({
     void initMap();
 
     return (): void => {
-      isCancelled = true;
+      isCanceled = true;
 
       if (mapRef.current !== null) {
         mapRef.current.remove();
