@@ -578,13 +578,11 @@ div.bar-row {
 .grid-line {
   stroke: #d9b8c0;
   stroke-width: 1px;
-  vector-effect: non-scaling-stroke;
 }
 .trend-line {
   fill: none;
   stroke: #6d1a2b;
   stroke-width: 2px;
-  vector-effect: non-scaling-stroke;
 }
 .line-chart ol {
   display: flex;

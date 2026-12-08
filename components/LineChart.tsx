@@ -30,9 +30,17 @@ export function LineChart({heading, strings, values}: LineChartProps): React.Rea
         aria-hidden="true"
       >
         {[0, HEIGHT / 2, HEIGHT].map((y: number): React.ReactElement => (
-          <line key={y} className="grid-line" x1="0" x2={WIDTH} y1={y} y2={y} />
+          <line
+            key={y}
+            className="grid-line"
+            vectorEffect="non-scaling-stroke"
+            x1="0"
+            x2={WIDTH}
+            y1={y}
+            y2={y}
+          />
         ))}
-        <polyline className="trend-line" points={points} />
+        <polyline className="trend-line" points={points} vectorEffect="non-scaling-stroke" />
       </svg>
       <ol>
         {values.map((value: number, index: number): React.ReactElement => (
