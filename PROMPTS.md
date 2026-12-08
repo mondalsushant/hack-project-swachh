@@ -22,3 +22,13 @@ limit.
 
 Fix: Leaflet's block display on marker icons overrode the flex centering. A more specific selector
 restores it.
+
+## Prompt 3: Align the specification and release
+
+Prompt: update AGENTS.md to match, add to PROMPTS.md, then push the branch (and then merge to main
+and push to remote too)
+
+Result: Updated AGENTS.md for the full-width layout and the Notes column, then released the branch
+to main.
+
+Fix: none
