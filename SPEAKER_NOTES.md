@@ -1,15 +1,17 @@
-Problem: Residents and sanitation staff in Jabalpur face irregular garbage collection because they
-lack a shared view of waste spots and pickup order.
+Problem: Jabalpur residents and sanitation staff face irregular garbage collection without a shared
+view of waste spots.
 
-Solution: I built Project Swachh, an app that collects waste spot reports and plans a pickup route.
-Let me show you.
+Solution: I built Project Swachh, an app that collects waste reports and plans a pickup route. I
+kept it simple so anyone can report quickly. It has no backend, paid API, or API key. Only the map
+images come from OpenStreetMap. With no animation or heavy graphics, it should stay quick on older
+phones.
 
-Demo: 1. Look at the simulated data label, the map, and the planned route. 2. Select Napier Town,
-pick Overflowing bin, and click Submit report to see the route update. 3. Click Mark collected on
-the new Napier Town row to change the route back. 4. Tab past Ward without picking one to show the
-error state. 5. Toggle Hindi and English, then click Reset demo.
+Demo: 1. See the simulated data label, map, and route. 2. Select Napier Town, pick Overflowing bin,
+and click Submit report. The route updates. 3. Click Mark collected on that new row. The route
+changes back. 4. Tab past Ward to show the error. 5. Toggle Hindi and English, then click Reset
+demo.
 
-How I built it: I gave Antigravity the specification to build the static Next.js app. Reset demo
-left the saved message visible, so I added a reset key.
+How I built it: I gave Antigravity the specification for a static Next.js app. Reset demo left the
+saved message visible, so I added a reset key.
 
-Next: With more time I would add ward-level collection schedules.
+Next: With more time I would add ward collection schedules.
