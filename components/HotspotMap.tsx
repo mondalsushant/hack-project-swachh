@@ -1,5 +1,5 @@
 'use client';
-import React, {useEffect, useRef} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import {Add, Subtract} from '@carbon/icons-react';
 import type {LayerGroup, Map as LeafletMap} from 'leaflet';
 import 'leaflet/dist/leaflet.css';
@@ -41,6 +41,8 @@ export function HotspotMap({
   const leafletRef: React.MutableRefObject<typeof import('leaflet') | null> = useRef<
     typeof import('leaflet') | null
   >(null);
+
+  const [isMapReady, setIsMapReady] = useState<boolean>(false);
 
   // Draws ward markers, the depot square, and the route polyline on the overlay layer.
   function renderOverlays(
@@ -149,7 +151,7 @@ export function HotspotMap({
       leafletRef.current = leaflet;
       mapRef.current = map;
       layerGroupRef.current = layerGroup;
-      renderOverlays(leaflet, layerGroup, wards, depot, complaints, routePlan);
+      setIsMapReady(true);
     }
 
     void initMap();
@@ -166,14 +168,14 @@ export function HotspotMap({
     };
   }, []);
 
-  // Redraws markers and route polyline whenever complaints or route stops change.
+  // Draws markers and route once the map is ready, then again whenever the data changes.
   useEffect((): void => {
-    if (leafletRef.current === null || layerGroupRef.current === null || mapRef.current === null) {
+    if (!isMapReady || leafletRef.current === null || layerGroupRef.current === null) {
       return;
     }
 
     renderOverlays(leafletRef.current, layerGroupRef.current, wards, depot, complaints, routePlan);
-  }, [complaints, depot, routePlan, wards]);
+  }, [complaints, depot, isMapReady, routePlan, wards]);
 
   return (
     <div className="map-panel">
