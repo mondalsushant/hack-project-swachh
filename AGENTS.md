@@ -82,6 +82,8 @@ Added at my request. These rules replace any conflicting rule in this file.
   not a registered company or a government service. `next.config.ts` sets `trailingSlash: true`.
 - The header has a light maroon gradient from #f6e9ec to #d9b8c0. This is the only gradient.
 - The English and Hindi toggle sits in the header as one box split into two buttons.
+- A "Projected improvement by ward" section has two hand-built SVG line charts and ward toggle
+  buttons. The data is invented. The page says these are not measured results.
 
 ### 1.2 Required files
 

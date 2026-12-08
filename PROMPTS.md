@@ -70,3 +70,13 @@ one long horizontal box with two buttons
 Result: Added the header gradient and moved a joined English and Hindi toggle into the header.
 
 Fix: none
+
+## Prompt 8: Add improvement line graphs
+
+Prompt: add some positive line graphs, maybe showing the improvement in the areas effected by
+project swachh
+
+Result: Added line charts for five wards, labeled as an invented projection and not as measured
+results.
+
+Fix: none

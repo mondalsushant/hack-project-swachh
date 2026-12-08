@@ -3,6 +3,10 @@ import type {Category, Language, PageKey, Status} from '../types';
 // Defines all translatable interface strings for one language.
 export interface Strings {
   readonly appTitle: string;
+  readonly onTimeHeading: string;
+  readonly impactNote: string;
+  readonly impactHeading: string;
+  readonly clearedHeading: string;
   readonly allFilter: string;
   readonly backHome: string;
   readonly binsPhotoAlt: string;
@@ -30,6 +34,7 @@ export interface Strings {
   readonly truckPhotoAlt: string;
   readonly viewRouteButton: string;
   readonly wardChartHeading: string;
+  readonly monthLabel: (month: number) => string;
   readonly pages: Record<
     PageKey,
     {readonly heading: string; readonly paragraphs: readonly string[]}
@@ -88,6 +93,12 @@ export interface Strings {
 // Stores English interface strings.
 const EN_STRINGS: Strings = {
   appTitle: 'Project Swachh',
+  clearedHeading: 'Spots cleared within two days',
+  impactHeading: 'Projected improvement by ward',
+  impactNote:
+    'An invented scenario of what regular reporting could change. These are not measured results.',
+  monthLabel: (month: number): string => `Month ${month}`,
+  onTimeHeading: 'Pickups on schedule',
   allFilter: 'All',
   backHome: 'Back to the home page',
   binsPhotoAlt: 'Four wheeled waste bins in a row against a wall',
@@ -209,6 +220,11 @@ const EN_STRINGS: Strings = {
 // Stores Hindi interface strings.
 const HI_STRINGS: Strings = {
   appTitle: 'Project Swachh',
+  clearedHeading: 'दो दिन के भीतर साफ़ की गई जगहें',
+  impactHeading: 'वार्ड के अनुसार अनुमानित सुधार',
+  impactNote: 'यह नियमित रिपोर्टिंग से संभव सुधार का काल्पनिक अनुमान है, मापा गया नतीजा नहीं।',
+  monthLabel: (month: number): string => `महीना ${month}`,
+  onTimeHeading: 'तय समय पर कचरा उठाव',
   allFilter: 'सभी',
   backHome: 'मुख्य पेज पर लौटें',
   binsPhotoAlt: 'दीवार के सामने कतार में रखे चार पहियों वाले कूड़ेदान',

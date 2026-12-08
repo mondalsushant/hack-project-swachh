@@ -63,3 +63,10 @@ export interface WeeklyStat {
   readonly reported: number;
   readonly weekStart: string;
 }
+
+// Holds invented monthly percentages for one ward's improvement scenario.
+export interface Projection {
+  readonly cleared: readonly number[];
+  readonly onTime: readonly number[];
+  readonly wardId: number;
+}

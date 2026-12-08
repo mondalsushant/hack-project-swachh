@@ -570,3 +570,34 @@ div.bar-row {
   display: inline-block;
   padding: 8px 0;
 }
+
+/* Styles the line charts and the monthly values under them. */
+.line-chart svg {
+  overflow: visible;
+}
+.grid-line {
+  stroke: #d9b8c0;
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+.trend-line {
+  fill: none;
+  stroke: #6d1a2b;
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+.line-chart ol {
+  display: flex;
+  justify-content: space-between;
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+.line-chart li {
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+}
+.line-chart li .helper {
+  font-size: 12px;
+}

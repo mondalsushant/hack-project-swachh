@@ -9,6 +9,7 @@ import type {Category, Complaint, ComplaintFilters, RoutePlan, Status} from '../
 import {ComplaintForm} from './ComplaintForm';
 import {ComplaintTable} from './ComplaintTable';
 import {HotspotMap} from './HotspotMap';
+import {ImpactSection} from './ImpactSection';
 import {LandingSection} from './LandingSection';
 import {RoutePlanner} from './RoutePlanner';
 import {SiteShell} from './SiteShell';
@@ -155,6 +156,13 @@ export function SwachhApp(): React.ReactElement {
           strings={strings}
           wards={WARDS}
         />
+      </section>
+      <section id="impact" className="page-section" aria-labelledby="impact-heading">
+        <div className="section-header">
+          <h2 id="impact-heading">{strings.impactHeading}</h2>
+          <p className="mono">{strings.simulatedData}</p>
+        </div>
+        <ImpactSection language={language} strings={strings} wards={WARDS} />
       </section>
       <section id="complaints" className="page-section" aria-labelledby="complaints-heading">
         <div className="section-header">
