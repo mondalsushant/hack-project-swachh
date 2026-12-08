@@ -232,12 +232,11 @@ pin.
 
 The 2-minute demo path, which the speaker notes in section 9.1 must follow:
 
-1. Open the page and point at the map, the route, and the "Simulated data" line.
-2. Submit a report for a ward that has none, and watch the table, marker, and route update.
-3. Click "Mark collected" on the row from step 2, and watch the route and lengths change back.
-4. Try to submit with no ward chosen, to show the error state.
-5. Switch to Hindi, then back to English.
-6. Click "Reset demo".
+1. Tab past Ward to show the error state, then submit a report for Napier Town.
+2. Scroll to the map and point at the changed route and the "Simulated data" line.
+3. Click the Napier Town ward bar, click "Mark collected", and watch the route change back.
+4. Show the line charts and say they are projections, not measured results.
+5. Switch to Hindi, then click "Reset demo".
 
 At the final stage, the live Vercel URL shows exactly this, in English and in Hindi, on a laptop
 and on a phone, with the three validators clean (section 8.4) and the Leaflet warnings listed.
