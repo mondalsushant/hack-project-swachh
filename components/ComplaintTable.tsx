@@ -35,6 +35,7 @@ export function ComplaintTable({
             <th scope="col">{strings.colId}</th>
             <th scope="col">{strings.colWard}</th>
             <th scope="col">{strings.colCategory}</th>
+            <th scope="col">{strings.colNote}</th>
             <th scope="col">{strings.colDate}</th>
             <th scope="col">{strings.colStatus}</th>
             <th scope="col">{strings.colAction}</th>
@@ -49,11 +50,16 @@ export function ComplaintTable({
                 : language === 'hi'
                   ? ward.nameHi
                   : ward.nameEn;
+
+            // Translates seed notes and shows typed notes as written.
+            const note: string = strings.seedNotes[complaint.id] ?? complaint.note;
+
             return (
               <tr key={complaint.id}>
                 <td className="mono">{complaint.id}</td>
                 <td>{wardName}</td>
                 <td>{strings.categories[complaint.category]}</td>
+                <td className="note-cell">{note}</td>
                 <td className="mono">
                   <DateText isoDate={complaint.date} language={language} />
                 </td>

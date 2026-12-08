@@ -10,6 +10,7 @@ export interface Strings {
   readonly colCategory: string;
   readonly colDate: string;
   readonly colId: string;
+  readonly colNote: string;
   readonly colStatus: string;
   readonly colWard: string;
   readonly complaintsHeading: string;
@@ -38,6 +39,7 @@ export interface Strings {
   readonly routeTableCaption: string;
   readonly routeWardCol: string;
   readonly savedMessage: (id: string) => string;
+  readonly seedNotes: Readonly<Record<string, string>>;
   readonly simulatedData: string;
   readonly statuses: Record<Status, string>;
   readonly straightLineNote: string;
@@ -66,6 +68,7 @@ const EN_STRINGS: Strings = {
   colCategory: 'Category',
   colDate: 'Date',
   colId: 'ID',
+  colNote: 'Notes',
   colStatus: 'Status',
   colWard: 'Ward',
   complaintsHeading: 'Complaints',
@@ -94,6 +97,7 @@ const EN_STRINGS: Strings = {
   routeTableCaption: 'Planned truck route',
   routeWardCol: 'Ward',
   savedMessage: (id: string): string => `Saved: ${id}`,
+  seedNotes: {},
   simulatedData: 'Simulated data',
   statuses: {
     collected: 'Collected',
@@ -125,6 +129,7 @@ const HI_STRINGS: Strings = {
   colCategory: 'श्रेणी',
   colDate: 'दिनांक',
   colId: 'आईडी',
+  colNote: 'विवरण',
   colStatus: 'स्थिति',
   colWard: 'वार्ड',
   complaintsHeading: 'शिकायतें',
@@ -153,6 +158,25 @@ const HI_STRINGS: Strings = {
   routeTableCaption: 'योजनाबद्ध ट्रक मार्ग',
   routeWardCol: 'वार्ड',
   savedMessage: (id: string): string => `सहेजा गया: ${id}`,
+  seedNotes: {
+    'SW-1001': 'बाजार की गली का कचरा रात होने से पहले उठाया गया।',
+    'SW-1002': 'बगल की गली से मिला-जुला मलबा और रैपर हटाए गए।',
+    'SW-1003': 'चौराहे का भरा कूड़ेदान सुबह के दौर में खाली किया गया।',
+    'SW-1004': 'छूटा हुआ कचरा शाम की पाली में उठा लिया गया।',
+    'SW-1005': 'दोपहर की सफाई के बाद फलों की पेटियां और गीला कचरा हटाया गया।',
+    'SW-1006': 'नाले की पुलिया के पास बिना छांटे कचरे की बोरियां पड़ी हैं।',
+    'SW-1007': 'क्लिनिक के गेट के बाहर का कूड़ेदान खाली करना जरूरी है।',
+    'SW-1008': 'कचरा गाड़ी दोपहर के तय समय पर नहीं आई।',
+    'SW-1009': 'बस स्टॉप के पास कोने के कूड़ेदान से कचरा रास्ते पर फैल रहा है।',
+    'SW-1010': 'चारदीवारी के किनारे सूखे पत्ते और रैपर फेंके गए हैं।',
+    'SW-1011': 'अनाज की दुकानों के बाहर गत्ते के डिब्बे जमा हैं।',
+    'SW-1012': 'पार्क वाली सड़क पर दो दिन से घर से कचरा नहीं उठाया गया।',
+    'SW-1013': 'अतिरिक्त बोरियों के कारण सड़क किनारे के कूड़ेदान का ढक्कन बंद नहीं होता।',
+    'SW-1014': 'शाम की दुकानों की कतार के पास सब्जी के छिलकों का ढेर है।',
+    'SW-1015': 'कोने के खंभे के पास बगीचे की कटाई और प्लास्टिक की थैलियां पड़ी हैं।',
+    'SW-1016': 'सुबह की कचरा गाड़ी अंदर की गली में नहीं आई।',
+    'SW-1017': 'मुख्य चौराहे के पास का सामुदायिक कूड़ेदान सुबह से भरा है।',
+  },
   simulatedData: 'सिम्युलेटेड डेटा',
   statuses: {
     collected: 'एकत्रित',

@@ -173,10 +173,9 @@ textarea {
   outline-offset: 0;
 }
 
-/* Constrains content to a left-aligned 960px column. */
+/* Spans content across the full window width. */
 .container {
   margin: 0;
-  max-width: 960px;
   padding: 24px;
 }
 
@@ -376,6 +375,10 @@ textarea {
 .table-action {
   white-space: nowrap;
 }
+.data-table .note-cell {
+  min-width: 192px;
+  overflow-wrap: anywhere;
+}
 
 /* Overrides Leaflet defaults to match the square maroon design system. */
 .leaflet-container {
@@ -389,7 +392,7 @@ textarea {
   font-size: 12px;
   padding: 4px 8px;
 }
-.leaflet-control-attribution a {
+.leaflet-container .leaflet-control-attribution a {
   background-color: inherit;
   color: #6d1a2b;
 }
@@ -399,48 +402,36 @@ textarea {
   box-shadow: none;
 }
 
-/* Styles square ward and depot map markers. */
-.depot-marker {
+/* Centers the number or letter inside square map markers, over the Leaflet block display. */
+.leaflet-marker-icon.depot-marker,
+.leaflet-marker-icon.ward-marker-zero,
+.leaflet-marker-icon.ward-marker-low,
+.leaflet-marker-icon.ward-marker-high {
   align-items: center;
+  display: flex;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 500;
+  justify-content: center;
+}
+/* Colors the depot and ward markers by open complaint count. */
+.depot-marker {
   background-color: #fff;
   border: 2px solid #6d1a2b;
   color: #6d1a2b;
-  display: flex;
-  font-family: 'IBM Plex Mono', ui-monospace, monospace;
-  font-size: 12px;
-  font-weight: 500;
-  justify-content: center;
 }
 .ward-marker-zero {
-  align-items: center;
   background-color: #fff;
   border: 1px solid #6d1a2b;
   color: #6d1a2b;
-  display: flex;
-  font-family: 'IBM Plex Mono', ui-monospace, monospace;
-  font-size: 12px;
-  font-weight: 500;
-  justify-content: center;
 }
 .ward-marker-low {
-  align-items: center;
   background-color: #f6e9ec;
   border: 1px solid #6d1a2b;
   color: #6d1a2b;
-  display: flex;
-  font-family: 'IBM Plex Mono', ui-monospace, monospace;
-  font-size: 12px;
-  font-weight: 500;
-  justify-content: center;
 }
 .ward-marker-high {
-  align-items: center;
   background-color: #6d1a2b;
   border: 1px solid #4a0f1c;
   color: #fff;
-  display: flex;
-  font-family: 'IBM Plex Mono', ui-monospace, monospace;
-  font-size: 12px;
-  font-weight: 500;
-  justify-content: center;
 }
