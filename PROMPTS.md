@@ -88,3 +88,12 @@ Prompt: the projected improvement note is too close to the tabs
 Result: Added 16px above and below every group of toggle buttons.
 
 Fix: The note sat against the ward buttons because the group had no top margin.
+
+## Prompt 10: Bring the speaker notes up to date
+
+Prompt: is the speaker notes in sync with project
+
+Result: Rewrote the demo steps to follow the page from top to bottom and to cover the line charts.
+Updated the demo path in AGENTS.md to match.
+
+Fix: none
